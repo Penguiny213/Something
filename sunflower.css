@@ -1,0 +1,123 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #001010, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: 300px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sunflower {
+  position: relative;
+  animation: sway 4s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 0 30px #ffeb3b80);
+}
+
+/* Flower center */
+.center {
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #5a3d1f 10%, #2a1a0a 80%);
+  border-radius: 50%;
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 60px 20px rgba(255, 235, 59, 0.3);
+  animation: pulse 2s infinite ease-in-out;
+  z-index: 5;
+}
+
+/* Petals */
+.petals {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.petal {
+  position: absolute;
+  width: 90px;
+  height: 150px;
+  background: radial-gradient(circle at top, #ffee58 0%, #fdd835 80%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  opacity: 0;
+  filter: drop-shadow(0 0 20px #fff17699);
+  animation: bloom 2s ease forwards;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+
+@keyframes bloom {
+  0% {
+    transform: rotate(calc(var(--i) * 36deg)) scaleY(0.1);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(calc(var(--i) * 36deg)) scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Stem */
+.stem {
+  width: 25px;
+  height: 350px;
+  background: linear-gradient(to bottom, #00e676, #00c853);
+  margin: 0 auto;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 0 40px 5px #00e67660;
+}
+
+/* Leaves */
+.leaf {
+  position: absolute;
+  width: 90px;
+  height: 50px;
+  background: linear-gradient(to right, #00e676, #00c853);
+  border-radius: 50px 50px 0 50px;
+  transform-origin: left center;
+  box-shadow: 0 0 20px #00e67690;
+  top: calc(80px + var(--j) * 80px);
+  animation: leafMove 3s ease-in-out infinite alternate;
+}
+
+.leaf:nth-child(odd) {
+  left: 10px;
+  transform: rotate(-35deg);
+}
+
+.leaf:nth-child(even) {
+  left: -70px;
+  transform: rotate(35deg) scaleX(-1);
+}
+
+/* Animations */
+@keyframes sway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 40px 15px rgba(255, 235, 59, 0.5); }
+  50% { box-shadow: 0 0 80px 30px rgba(255, 255, 150, 0.9); }
+}
+
+@keyframes leafMove {
+  0% { transform: rotate(-35deg); }
+  100% { transform: rotate(-25deg); }
+}
